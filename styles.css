@@ -18,6 +18,75 @@
     --border-color: #334155;
 }
 
+/* Off School Mode (Health/Protein) - Orange/Red theme */
+body.mode-off-school {
+    --primary-color: #f97316;
+    --primary-dark: #ea580c;
+    --secondary-color: #fb923c;
+    --accent: #ef4444;
+}
+
+body.mode-off-school .main-title {
+    background: linear-gradient(135deg, #f97316, #fb923c, #ef4444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.mode-off-school .priority-text {
+    background: rgba(249, 115, 22, 0.1);
+    border-color: rgba(249, 115, 22, 0.3);
+    color: #fb923c;
+}
+
+body.mode-off-school .hour-block:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.2);
+}
+
+body.mode-off-school .hour-block::before {
+    background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+}
+
+body.mode-off-school .time-icon {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+body.mode-off-school .save-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+body.mode-off-school .save-btn:hover {
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+}
+
+body.mode-off-school .hour-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+}
+
+/* On School Mode (Schoolwork) - Blue/Purple theme */
+body.mode-on-school {
+    --primary-color: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary-color: #8b5cf6;
+    --accent: #6366f1;
+}
+
+body.mode-on-school .main-title {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.mode-on-school .priority-text {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: rgba(99, 102, 241, 0.3);
+    color: #818cf8;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -54,6 +123,87 @@ header {
     color: var(--text-secondary);
     font-weight: 300;
     letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+}
+
+.mode-toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+}
+
+.mode-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.mode-label.active {
+    color: var(--text-primary);
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #f43f5e, #ec4899);
+    transition: 0.4s;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(30px);
+}
+
+.priority-text {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 12px;
+    display: inline-block;
+    border: 2px solid rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
 }
 
 .planner-container {
@@ -281,6 +431,20 @@ header {
 
     .main-title {
         font-size: 2.5rem;
+    }
+
+    .mode-toggle-container {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .mode-label {
+        font-size: 0.9rem;
+    }
+
+    .priority-text {
+        font-size: 0.95rem;
+        padding: 0.5rem 1rem;
     }
 
     .planner-container {
